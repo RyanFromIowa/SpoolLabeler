@@ -8,7 +8,7 @@ An Android tool that turns a photo of the label on a filament spool or box into 
 
 **Camera already on → Take picture → Print label.** Read the printed color name and material instead of estimating the filament's physical color. Include familiar color uses: yellow → lemons, red → blood, olive green → army men.
 
-Current development build: **0.8.1-label-photo** (versionCode 16). The existing fixed **62 × 29 mm** format and Brother QL-810W Wi-Fi printing are reused: big color name, use examples, and material, with no QR taking up the color-name line. Missing label details require user entry; the Print label tap directly authorizes one print. No invented hex/Lab values or measured-color claim.
+Current development build: **0.8.2-label-photo** (versionCode 17). The existing fixed **62 × 29 mm** format and Brother QL-810W Wi-Fi printing are reused: big color name, use examples, and material, with no QR taking up the color-name line. Missing label details require user entry; the Print label tap directly authorizes one print. No invented hex/Lab values or measured-color claim.
 
 - [Label-photo workflow](docs/label-photo-workflow.md): capture/import, local AI, editing, privacy and acceptance checks.
 - [Color-recovery archive](research/color-recovery/README.md): verified private snapshot of all prior research, original photos, results, tools and source. Originals remain in place; research is paused.

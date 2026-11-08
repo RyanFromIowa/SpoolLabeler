@@ -1,10 +1,10 @@
 # Development and first-phone checklist
 
-## Active build: 0.8.1-label-photo
+## Active build: 0.8.2-label-photo
 
 The legacy station, measurement, alpha-collection, demo-label and QR code was removed from the app on November 7, 2026 and remains in git history at commit `b2f0b8e` ("Add Spool Labeler app (0.8.1 label-photo) including all color-collection code"). Sections below that describe demos, QR codes, station measurement, camera diagnostics or the alpha collection are historical.
 
-VersionCode 16. Camera opens immediately; capture/import automatically calls the configured AI and prepares a full-width, QR-free label. One Print label tap sends one job, with no second confirmation. Optional edits and settings stay out of the normal path. [Workflow, APIs and privacy](label-photo-workflow.md) is the active contract. The preceding 0.7.0 prototype was installed and user-tested; its redundant gates and QR column have been removed from the primary flow.
+VersionCode 17. 0.8.2 adds the audit fixes and toolchain update of November 8, 2026 (commit `463d976`); the 0.8.1 build that was on the phone before then was never committed exactly. Camera opens immediately; capture/import automatically calls the configured AI and prepares a full-width, QR-free label. One Print label tap sends one job, with no second confirmation. Optional edits and settings stay out of the normal path. [Workflow, APIs and privacy](label-photo-workflow.md) is the active contract. The preceding 0.7.0 prototype was installed and user-tested; its redundant gates and QR column have been removed from the primary flow.
 
 Build with assembleDebug testDebugUnitTest lintDebug. assembleDebugAndroidTest builds the native rendering/Keystore smoke harness. It uses only synthetic label text and isolated test settings; no photo uploads or physical printing. Instrument with com.spoollabeler.test/com.spoollabeler.LabelSmokeInstrumentation after installing both APKs. The test APK can be removed afterward without removing the app or its data.
 

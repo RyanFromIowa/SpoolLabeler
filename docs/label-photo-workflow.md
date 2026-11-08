@@ -41,7 +41,7 @@ The platform permits cleartext for configurable local servers; the AI transport 
 
 ## Build and validation
 
-Version 0.8.1-label-photo, versionCode 16. Build and tests cover all three request/response formats, key-header selection, text-only tests, endpoint validation, refusal/incomplete handling, key-scope separation, generic-use improvement and print layout. On-device checks exercise actual Android fonts/bitmap rendering and an isolated test Keystore/preferences namespace without modifying saved provider settings. Physical print/readability and live paid-provider extraction still need user checks; no paid API credentials were supplied.
+Version 0.8.2-label-photo, versionCode 17. Build and tests cover all three request/response formats, key-header selection, text-only tests, endpoint validation, refusal/incomplete handling, key-scope separation, generic-use improvement and print layout. On-device checks exercise actual Android fonts/bitmap rendering and an isolated test Keystore/preferences namespace without modifying saved provider settings. Physical print/readability and live paid-provider extraction still need user checks; no paid API credentials were supplied.
 
 See [0.8.0 validation](label-photo-0.8.0-validation.md) for the installed version, native rendering checks and explicit live-testing limits.
 
