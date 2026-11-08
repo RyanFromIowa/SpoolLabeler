@@ -48,13 +48,12 @@ class AiSettingsStore(context: Context, preferenceName: String = "label-ai-setti
         }
     }
 
-    fun save(config: AiConfiguration, replacementKey: String, forget: Boolean) {
+    fun save(config: AiConfiguration, replacementKey: String) {
         val edit = preferences.edit()
         if (config.service != AiService.OFF) {
             config.requestUrl()
             config.validateKey(replacementKey)
             val scope = config.credentialScope()
-            if (forget) edit.remove("key.$scope")
             if (replacementKey.isNotEmpty()) {
                 val cipher = Cipher.getInstance("AES/GCM/NoPadding")
                 cipher.init(Cipher.ENCRYPT_MODE, secretKey())

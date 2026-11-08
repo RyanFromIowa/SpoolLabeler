@@ -1,6 +1,6 @@
 # Spool Labeler: project plan
 
-**Historical plan, superseded November 7, 2026.** The active scope is [label-photo to big label](label-photo-workflow.md). Color research is [archived and paused](color-recovery-archive.md). The older plan below is retained as research history, not the current work queue.
+**Historical plan, superseded November 7, 2026.** The active scope is [label-photo to big label](../../docs/label-photo-workflow.md). Color research is [archived and paused](README.md). The older plan below is retained as research history, not the current work queue.
 
 ## Historical color-recovery scope (November 7, 2026)
 
@@ -10,7 +10,7 @@ The next task is a focused literature review and methodology recommendation base
 
 Planning baseline: November 1, 2026. Based on Shannon Ryan's supplied design document. This is a proposal, not validated hardware or color-performance evidence.
 
-Implementation update: the Android prototype has material persistence, synthetic demo labels/QR, real temporary camera capture, capability diagnostics, and direct Wi-Fi raster printing with saved printer settings. Both DK-2251 continuous black/red and DK-1209 die-cut stock use one fixed nominal 62 × 29 mm layout with black-only content. See [printer testing](printer.md) and the [development guide](development.md). Milestone checkboxes below remain acceptance gates, not claims that the full milestone is finished.
+Implementation update: the Android prototype has material persistence, synthetic demo labels/QR, real temporary camera capture, capability diagnostics, and direct Wi-Fi raster printing with saved printer settings. Both DK-2251 continuous black/red and DK-1209 die-cut stock use one fixed nominal 62 × 29 mm layout with black-only content. See [printer testing](../../docs/printer.md) and the [development guide](../../docs/development.md). Milestone checkboxes below remain acceptance gates, not claims that the full milestone is finished.
 
 Measurement update (0.4.0-dev): local import/capture, shelf-guided automatic card-grid and filament-wrap selection, perspective patch sampling, zero-offset linear correction, approximate Lab, and rejection gates are implemented. The enlarged editor is the manual fallback; automatic re-detection asks before replacing existing regions. Offline tests include the five supplied photos, missing objects, ambiguity, and reframing/exposure changes. This is not completion of M2: generalization to new captures, physical validation of detection, reference convention confirmation, AI naming, and measured-label printing remain. See [measurement workflow](measurement.md).
 

@@ -1,6 +1,6 @@
 # Reference-based color recovery: authoritative requirements
 
-**Archived / paused November 7, 2026 at the user’s request.** These requirements remain authoritative if color-recovery research resumes, not for the new printed-label workflow. See [archive](color-recovery-archive.md) and [active app direction](label-photo-workflow.md). No original evidence was deleted.
+**Archived / paused November 7, 2026 at the user’s request.** These requirements remain authoritative if color-recovery research resumes, not for the new printed-label workflow. See [archive](README.md) and [active app direction](../../docs/label-photo-workflow.md). No original evidence was deleted.
 
 Last clarified by the user: November 7, 2026. This document records task scope and the next deliverable, not proof that color recovery has been achieved. It takes precedence over conflicting color-recovery scope in older plans.
 

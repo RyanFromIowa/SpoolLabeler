@@ -9,7 +9,6 @@ import com.spoollabeler.ai.AiConfiguration
 import com.spoollabeler.ai.AiService
 import com.spoollabeler.ai.AiSettingsStore
 import com.spoollabeler.ai.ColorUseSuggestions
-import com.spoollabeler.domain.NamingVocabulary
 import com.spoollabeler.domain.SpoolLabel
 import com.spoollabeler.label.SpoolLabelRenderer
 import java.io.File
@@ -24,7 +23,9 @@ class LabelSmokeInstrumentation : Instrumentation() {
     override fun onStart() {
         val result = Bundle()
         try {
-            val names = (listOf("Lavender Purple", "Tropical Turquoise", "Peach Pink", "Light Blue", "Translucent Purple", "Lemon Yellow") + NamingVocabulary.allowedNames).distinct()
+            val names = (listOf("Lavender Purple", "Tropical Turquoise", "Peach Pink", "Light Blue", "Translucent Purple", "Lemon Yellow", "Translucent Lavender Purple", "Light Olive Green", "Dark Sky Blue") +
+                listOf("red", "pink", "orange", "yellow", "green", "blue", "purple", "brown", "gray", "black", "white", "olive green", "sky blue")
+                    .flatMap { listOf(it, "light $it", "dark $it") }).distinct()
             val errors = mutableListOf<String>()
             val previews = mutableListOf<Bitmap>()
             names.forEachIndexed { index, name ->
@@ -44,7 +45,7 @@ class LabelSmokeInstrumentation : Instrumentation() {
             File(targetContext.cacheDir, "label-layout-check.png").outputStream().use { sheet.compress(Bitmap.CompressFormat.PNG, 100, it) }
             sheet.recycle()
             checkSecureSettings()
-            result.putString("stream", "Rendered " + names.size + " full-width QR-free labels; Keystore encryption, key isolation, forgetting and settings persistence verified. No photos sent or labels printed.\n")
+            result.putString("stream", "Rendered " + names.size + " full-width labels; Keystore encryption, key isolation, forgetting and settings persistence verified. No photos sent or labels printed.\n")
             finish(Activity.RESULT_OK, result)
         } catch (failure: Exception) {
             result.putString("stream", "FAILED: " + failure.message + "\n")
@@ -58,7 +59,7 @@ class LabelSmokeInstrumentation : Instrumentation() {
         val config = AiConfiguration(service = AiService.CUSTOM, endpoint = "https://example.invalid/v1/messages")
         val dummy = "not-a-real-api-key-for-local-test"
         try {
-            store.save(config, dummy, false)
+            store.save(config, dummy)
             check(store.active() == config)
             check(store.key(config) == dummy)
             check(!targetContext.getSharedPreferences(name, 0).all.values.joinToString().contains(dummy))

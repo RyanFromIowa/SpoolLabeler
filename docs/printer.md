@@ -1,6 +1,6 @@
 # Printer settings and first physical test
 
-**0.8.0 primary label:** full-width color name, concrete examples and material, with no QR or source footer. One Print label tap is the print authorization; there is no second modal. The QR/demo/confirmation descriptions below apply to legacy demos and printer test labels. Paper geometry, status checks, raster protocol and no-retry behavior are unchanged. See [active workflow](label-photo-workflow.md).
+**0.8.0 primary label:** full-width color name, concrete examples and material, with no QR or source footer. One Print label tap is the print authorization; there is no second modal. The QR, demo and test-label descriptions below are historical: the demo labels and the "Print one test label" button were removed from the app (see git commit `b2f0b8e`). Printer settings now offer the connection test only. Paper geometry, status checks, raster protocol and no-retry behavior are unchanged. See [active workflow](label-photo-workflow.md).
 
 ## Current setup
 
@@ -20,11 +20,11 @@ First physical print was confirmed by the user on November 4, 2026. The supplied
 2. Open **Spool Labeler → Printer settings** and check the address and physically loaded roll. Default paper is DK-2251.
 3. Tap **Test connection (no printing)**. This sends only a status request over TCP 9100, not raster or cutting commands.
 4. If the port responds without returning printer status, the result explicitly says model, paper, and readiness are unverified. A TCP connection alone is not proof of a ready QL-810W.
-5. Tap **Print one test label**, check the confirmation, and approve one physical label. Test content is GREEN / PLA or the remembered material, familiar uses, a demo QR, and DEMO / NOT MEASURED.
+5. (Removed) A demo test label used to be printable here. Use the main screen to print a real label.
 6. Check the physical label before sending another. The app never automatically retries a print, including after timeouts or uncertain completion.
 7. When DK-1209 arrives, load it and change the paper preset. Address and layout remain unchanged.
 
-Demo previews also have a physical-print button and confirmation. Existing camera images still cannot be printed as measured labels: measurement/naming are not implemented.
+The demo previews were removed along with the legacy tools.
 
 ## Status and failure behavior
 

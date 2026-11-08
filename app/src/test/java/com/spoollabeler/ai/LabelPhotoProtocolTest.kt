@@ -68,6 +68,22 @@ class LabelPhotoProtocolTest {
         assertTrue(runCatching { LabelPhotoProtocol.response(envelope.put("stop_reason", "end_turn").put("model", "another-model").toString()) }.isFailure)
     }
 
+    @Test fun refusalAndTruncationGiveDifferentReasons() {
+        fun failure(stopReason: String) = runCatching {
+            LabelPhotoProtocol.response(JSONObject().put("model", LabelPhotoProtocol.MODEL).put("stop_reason", stopReason)
+                .put("content", JSONArray()).toString())
+        }.exceptionOrNull()!!.message!!
+        assertTrue(failure("refusal").contains("declined"))
+        assertFalse(failure("refusal").contains("token limit"))
+        assertTrue(failure("max_tokens").contains("token limit"))
+    }
+
+    @Test fun cloudPresetsLeaveRoomForReasoning() {
+        assertEquals(AiConfiguration.CLOUD_MAX_TOKENS, AiConfiguration.defaults(AiService.CLAUDE).maxTokens)
+        assertEquals(AiConfiguration.CLOUD_MAX_TOKENS, AiConfiguration.defaults(AiService.OPENAI).maxTokens)
+        assertEquals("2026-10-21", AiConfiguration.defaults(AiService.CLAUDE).anthropicVersion)
+    }
+
     @Test fun manualDraftRequiresRealDetailsAndDistinctShortUses() {
         assertTrue(runCatching { LabelPhotoDraft().toLabel() }.isFailure)
         assertTrue(runCatching { LabelPhotoDraft("Red", "PLA", listOf("Blood", "BLOOD")).toLabel() }.isFailure)

@@ -1,20 +1,22 @@
 # Development and first-phone checklist
 
-## Active build: 0.8.0-label-photo
+## Active build: 0.8.1-label-photo
 
-VersionCode 15. Camera opens immediately; capture/import automatically calls the configured AI and prepares a full-width, QR-free label. One Print label tap sends one job, with no second confirmation. Optional edits and settings stay out of the normal path. [Workflow, APIs and privacy](label-photo-workflow.md) is the active contract. The preceding 0.7.0 prototype was installed and user-tested; its redundant gates and QR column have been removed from the primary flow.
+The legacy station, measurement, alpha-collection, demo-label and QR code was removed from the app on November 7, 2026 and remains in git history at commit `b2f0b8e` ("Add Spool Labeler app (0.8.1 label-photo) including all color-collection code"). Sections below that describe demos, QR codes, station measurement, camera diagnostics or the alpha collection are historical.
+
+VersionCode 16. Camera opens immediately; capture/import automatically calls the configured AI and prepares a full-width, QR-free label. One Print label tap sends one job, with no second confirmation. Optional edits and settings stay out of the normal path. [Workflow, APIs and privacy](label-photo-workflow.md) is the active contract. The preceding 0.7.0 prototype was installed and user-tested; its redundant gates and QR column have been removed from the primary flow.
 
 Build with assembleDebug testDebugUnitTest lintDebug. assembleDebugAndroidTest builds the native rendering/Keystore smoke harness. It uses only synthetic label text and isolated test settings; no photo uploads or physical printing. Instrument with com.spoollabeler.test/com.spoollabeler.LabelSmokeInstrumentation after installing both APKs. The test APK can be removed afterward without removing the app or its data.
 
-No live paid-cloud tests are possible without the user's API settings; do not request keys in chat or claim a real provider was tested using mocks. User-entered keys stay in Android Keystore-backed storage. Existing research/alpha collection remains preserved.
+No live paid-cloud tests are possible without the user's API settings; do not request keys in chat or claim a real provider was tested using mocks. User-entered keys stay in Android Keystore-backed storage. The alpha collection was deleted from the phone on November 7, 2026; the private color-recovery archive holds the only copy.
 
 ## Historical builds
 
-Current: **0.6.0-alpha (versionCode 13)**, built but not installed by this change. [Alpha collection](alpha-collection.md) adds a separate label → station → save-pair workflow with durable originals, review/retake, restart-resumable drafts, saved-pair inspection, and explicit ZIP export through Android’s document picker. Alpha records live under filesDir/alpha-test/samples, not temporary camera cache. This mode does not run measurement, AI, or printing. A physical smoke test of one expendable pair is still needed before the collection batch.
+Current: **0.6.0-alpha (versionCode 13)**, built but not installed by this change. [Alpha collection](../research/color-recovery/alpha-collection.md) adds a separate label → station → save-pair workflow with durable originals, review/retake, restart-resumable drafts, saved-pair inspection, and explicit ZIP export through Android’s document picker. Alpha records live under filesDir/alpha-test/samples, not temporary camera cache. This mode does not run measurement, AI, or printing. A physical smoke test of one expendable pair is still needed before the collection batch.
 
 This is an installable development prototype, not a calibrated spool labeler.
 
-Version 0.5.1-dev (versionCode 12) uses a single sampled camera-JPEG sRGB estimate as its primary color. Card correction remains experimental diagnostics after the [fixed-target audit](fixed-target-audit-2026-11-06.md) reproduced purple-to-blue shifts in the Android engine. This build is not installed by this change; the last recorded phone installation is 0.5.0-dev. The next color-recovery experiment controls card/swatch plane and orientation under unchanged light.
+Version 0.5.1-dev (versionCode 12) uses a single sampled camera-JPEG sRGB estimate as its primary color. Card correction remains experimental diagnostics after the [fixed-target audit](../research/color-recovery/fixed-target-audit-2026-11-06.md) reproduced purple-to-blue shifts in the Android engine. This build is not installed by this change; the last recorded phone installation is 0.5.0-dev. The next color-recovery experiment controls card/swatch plane and orientation under unchanged light.
 
 Working paths:
 
@@ -24,11 +26,11 @@ Working paths:
 - Optional camera permission, live CameraX preview, framing guides, temporary capture, review, retake, and discard.
 - Phone/camera diagnostics reporting model, Android version, apertures, optional lock support, RAW capability, and JPEG sizes without Pixel-specific constants.
 
-Version 0.3.0-dev adds temporary photo import and approximate chart-based correction/filament measurement through a manual six-point diagnostic workflow. It was installed on the Pixel and produced a user-reported measurement; point alignment was difficult. See [measurement notes](measurement.md) for assumptions and offline validation.
+Version 0.3.0-dev adds temporary photo import and approximate chart-based correction/filament measurement through a manual six-point diagnostic workflow. It was installed on the Pixel and produced a user-reported measurement; point alignment was difficult. See [measurement notes](../research/color-recovery/measurement.md) for assumptions and offline validation.
 
 Version 0.4.0-dev adds shelf-guided automatic card-grid and filament-wrap selection, followed by local calculation. Uncertain detections retain partial points or request manual selection; the full-screen editor remains the fallback. Pixel testing found the card twice but once selected a rim shadow. Version 0.4.1-dev adjusted foreground color separation and candidate grouping; Pixel testing then found the correct area but a narrow sample. Version 0.4.2-dev expands supported winding regions and adds subregion disagreement warnings. Offline tests cover the recovered miss, black filament, expansion bounds, and mixed colors; another phone check is pending.
 
-Not implemented: general spool segmentation, AI requests, API key storage, station calibration persistence, automatic printer discovery, measured-label printing, or production QR v1. Camera mode uses automatic controls; locks are not enabled. Version 0.5.0-dev adds capability-gated RAW + JPEG capture for comparison, not RAW-based app measurement. See [RAW capture notes](raw-capture.md).
+Not implemented: general spool segmentation, AI requests, API key storage, station calibration persistence, automatic printer discovery, measured-label printing, or production QR v1. Camera mode uses automatic controls; locks are not enabled. Version 0.5.0-dev adds capability-gated RAW + JPEG capture for comparison, not RAW-based app measurement. See [RAW capture notes](../research/color-recovery/raw-capture.md).
 
 The app requests INTERNET permission for direct TCP printing to the configured IPv4 address on port 9100. There are no automatic cloud calls, API keys, or inventory. Ordinary measurement photos remain temporary in app-private cache and are removed on retake/discard and next startup, with best-effort session cleanup. Alpha photo pairs are intentionally persistent and are not removed by that cleanup; they leave app storage only through a user-chosen ZIP export. A document provider may be local or cloud-backed, depending on the user’s selection. Android cache is temporary, not a secure-erasure mechanism. Material, printer address, and paper preset are persisted locally. Backup and device transfer of application data remain disabled. See [printer setup and testing](printer.md).
 
@@ -37,16 +39,18 @@ Version 0.3.1-dev added the full-screen region editor; it was installed and Shan
 ## Toolchain
 
 - JDK 17.
-- Gradle 8.13 via the checked-in wrapper, with distribution SHA-256 verification.
-- Android Gradle Plugin 8.13.2 and Kotlin 2.2.21.
-- Android SDK Platform 36, Build Tools 35.0.0, and platform-tools.
-- Android 9 / API 28 minimum; compile/target API 36. Pixel 10 Pro is the primary physical testbed, not a hard-coded requirement.
+- Gradle 9.9.0 via the checked-in wrapper, with distribution SHA-256 verification.
+- Android Gradle Plugin 9.5.1 (built-in Kotlin, so no separate kotlin-android plugin) and Kotlin 2.4.21 via the Compose compiler plugin.
+- Android SDK Platform 37.0, Build Tools 36.0.0, and platform-tools. AGP downloads missing SDK platforms/build tools on first build if the licenses are already accepted.
+- Android 9 / API 28 minimum; compile API 37 (required by Compose BOM 2026.09), target API 36. Raising targetSdk changes runtime behavior and needs a phone check first. Pixel 10 Pro is the primary physical testbed, not a hard-coded requirement.
+
+Dependencies were last updated November 8, 2026: Compose BOM 2026.09.00, activity-compose 1.13.0, lifecycle 2.11.0, CameraX 1.6.2, org.json 20260814 (tests), junit 4.13.2.
 
 The dependencies are pinned for reproducibility; newer releases may be available. Upgrade deliberately with tests, not dynamically at build time.
 
 On this workstation the SDK is installed at the standard LocalAppData/Android/Sdk location and the machine-local, ignored local.properties points to it. Android Studio is optional and was not installed by this work. The downloaded Gradle/Android tool archives are cached under LocalAppData/SpoolLabeler/tooling, outside the repository.
 
-On another machine, install the SDK using Android Studio's SDK Manager or official Android command-line tools. Install Platform 36, Build Tools 35.0.0, and platform-tools, then set ANDROID_HOME or create an ignored local.properties with sdk.dir pointing to that SDK. Review/accept any SDK license prompts yourself.
+On another machine, install the SDK using Android Studio's SDK Manager or official Android command-line tools. Install Platform 37.0, Build Tools 36.0.0, and platform-tools, then set ANDROID_HOME or create an ignored local.properties with sdk.dir pointing to that SDK. Review/accept any SDK license prompts yourself.
 
 ## Build and tests
 
@@ -128,5 +132,5 @@ Initial Pixel feedback: label preview and camera looked good; guide placement ne
 - Physical-device setup: https://developer.android.com/studio/run/device
 - CameraX architecture: https://developer.android.com/media/camera/camerax/architecture
 - Camera capabilities: https://developer.android.com/reference/android/hardware/camera2/CameraCharacteristics
-- AGP 8.13 tool compatibility: https://developer.android.com/build/releases/agp-8-13-0-release-notes
+- AGP release notes and tool compatibility: https://developer.android.com/build/releases/gradle-plugin
 - Compose compiler setup: https://developer.android.com/develop/ui/compose/compiler

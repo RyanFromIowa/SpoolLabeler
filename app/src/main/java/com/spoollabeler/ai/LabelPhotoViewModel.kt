@@ -42,11 +42,6 @@ class LabelPhotoViewModel(application: Application) : AndroidViewModel(applicati
         if (config != mutableState.value.config) reset()
     }
 
-    fun openCamera() {
-        if (mutableState.value.busy) return
-        mutableState.update { it.copy(capturing = true, error = null) }
-    }
-
     fun cancelCamera() { mutableState.update { it.copy(capturing = false) } }
 
     fun acceptPhoto(file: File) {
@@ -179,6 +174,5 @@ class LabelPhotoViewModel(application: Application) : AndroidViewModel(applicati
     override fun onCleared() {
         generation += 1
         mutableState.value.photo?.delete()
-        super.onCleared()
     }
 }

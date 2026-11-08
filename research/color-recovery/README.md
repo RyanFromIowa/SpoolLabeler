@@ -1,6 +1,10 @@
 # Color-recovery archive — November 7, 2026
 
-Status: paused at the user's request. The active app is now [label-photo to big label](label-photo-workflow.md), not a color-measurement app. Do not resume color experiments as an implied next step.
+Status: paused at the user's request. The active app is now [label-photo to big label](../../docs/label-photo-workflow.md), not a color-measurement app. Do not resume color experiments as an implied next step.
+
+## Folder layout (reorganized November 8, 2026)
+
+Everything for this paused research lives in this folder: the notes (`*.md`, previously under `docs/`) and the analysis scripts with their fixtures (`tools/`, previously at the repository root). File contents are unchanged apart from link fixes, so the SHA-256 checks some scripts make of their own source still pass. The scripts expect the old layout, though: some resolve `Path(__file__).parents[1]` as the project root and read Kotlin sources (for example `measurement/DkcProReference.kt`) that were removed from the app. To re-run them, check out commit `b2f0b8e` into a separate folder, or extract `project/` from the private archive below.
 
 ## Verified private snapshot
 
@@ -25,7 +29,8 @@ Tooling installations, Python environments and generated Android build directori
 - [Final diagnostics and stopping decision](color-recovery-final-diagnosis-2026-11-07.md)
 - [Gemma: images plus card values](gemma-card-images-2026-11-07.md)
 - [Gemma: both JPEG and RAW-derived views](gemma-paired-images-2026-11-07.md)
-- Earlier family/naming experiments, raw/shading audits and collection guides remain under docs/ and in the snapshot.
+- [Second-opinion review, November 8](second-opinion-review-2026-11-08.md): the card has no purple patches, results judged by name, lighting and flash notes, and first steps if this is ever resumed. **Read this first.**
+- Earlier family/naming experiments, raw/shading audits and collection guides are in this folder and in the snapshot.
 
 ## Preserved conclusion
 

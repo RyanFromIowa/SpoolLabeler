@@ -6,30 +6,7 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class CaptureFilesTest {
-    @Test fun waitsForBothFormatsInEitherOrderAndDeliversOnce() {
-        for (rawFirst in listOf(true, false)) {
-            val progress = CaptureProgress(true)
-            assertFalse(progress.saved(rawFirst))
-            assertFalse(progress.saved(rawFirst))
-            assertTrue(progress.saved(!rawFirst))
-            assertFalse(progress.saved(true))
-            assertFalse(progress.fail())
-        }
-    }
-
-    @Test fun jpegFallbackCompletesWithoutRaw() {
-        assertTrue(CaptureProgress(false).saved(false))
-    }
-
-    @Test fun failurePreventsLateDelivery() {
-        val progress = CaptureProgress(true)
-        assertFalse(progress.saved(false))
-        assertTrue(progress.fail())
-        assertFalse(progress.saved(true))
-        assertFalse(progress.fail())
-    }
-
-    @Test fun cleanupRemovesPairsAndOrphansButNotUnrelatedFiles() {
+    @Test fun cleanupRemovesPhotosAndOldRawLeftoversButNotUnrelatedFiles() {
         val directory = Files.createTempDirectory("capture-files-test").toFile()
         val names = listOf("spool-capture-pair.jpg", "spool-capture-pair.dng", "spool-capture-orphan.dng", "other.dng", "spool-capture-keep.txt")
         try {

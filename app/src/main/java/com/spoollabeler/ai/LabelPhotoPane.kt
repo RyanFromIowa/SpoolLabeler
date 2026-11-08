@@ -29,12 +29,14 @@ fun LabelPhotoPane(appState: AppUiState, appModel: AppViewModel, model: LabelPho
     val enabled = !state.busy && !appState.printerBusy
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri -> uri?.let(model::importPhoto) }
     LaunchedEffect(Unit) { model.reloadSettings() }
-    LaunchedEffect(state.photo) { appModel.clearPrinterResult() }
+    // A printer result belongs to the label it printed. Clear it when the photo or the label changes, so an old
+    // "print completed" never appears under a different label (manual entry has no photo to change).
+    LaunchedEffect(state.photo, state.preview) { appModel.clearPrinterResult() }
     BackHandler(enabled = state.capturing && state.photo != null) { model.cancelCamera() }
     BackHandler(enabled = !state.capturing && state.photo == null && state.draft != null) { model.reset() }
     Text(if (state.capturing) "Spool or box label" else if (state.photo == null) "Type label details" else "Your label", style = MaterialTheme.typography.headlineLarge)
     if (state.capturing && enabled) {
-        CameraPane(model::acceptPhoto, model::cancelCamera, instruction = "", labelCapture = true, compact = true)
+        CameraPane(model::acceptPhoto, model::cancelCamera)
         OutlinedButton(onClick = { picker.launch("image/*") }, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Choose an existing photo") }
         OutlinedButton(onClick = model::enterManually, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text("Type details, no photo") }
     } else {
@@ -83,7 +85,6 @@ fun LabelPhotoPane(appState: AppUiState, appModel: AppViewModel, model: LabelPho
     }
     val destination = runCatching { URI(state.config.endpoint).host }.getOrNull() ?: "configure a server"
     Text(if (state.config.service == AiService.OFF) "AI off · enter label details manually." else "Capture auto-sends to " + destination + ". " + if (state.config.endpoint.startsWith("http:")) "Local HTTP is unencrypted." else "Provider charges may apply.", style = MaterialTheme.typography.bodySmall)
-    TextButton(onClick = appModel::openDevelopmentTools, enabled = enabled) { Text("Legacy tools") }
 }
 
 @Composable

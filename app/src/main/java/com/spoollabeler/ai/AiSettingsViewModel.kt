@@ -78,7 +78,7 @@ class AiSettingsViewModel(application: Application, private val savedState: Save
     }
 
     fun save(config: AiConfiguration, key: String): Boolean = try {
-        store.save(config, key.trim(), false)
+        store.save(config, key.trim())
         clearDraft()
         mutableState.value = AiSettingsState(config, store.hasKey(config), message = "Saved. Taking a photo sends it to this service automatically.")
         true

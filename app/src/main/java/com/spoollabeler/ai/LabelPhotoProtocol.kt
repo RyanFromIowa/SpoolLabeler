@@ -6,7 +6,6 @@ import org.json.JSONObject
 
 object LabelPhotoProtocol {
     const val MODEL = "google/gemma-4-26b-a4b"
-    const val ENDPOINT = "http://192.168.68.40:1234/v1/messages"
     val prompt = """
         Read the manufacturer label on the spool or filament box in this photograph.
         The printed label is the source of truth. This is text extraction, NOT visual filament color estimation.
@@ -106,13 +105,23 @@ object LabelPhotoProtocol {
         require(actualModel == config.model || actualModel.startsWith(config.model + "-")) { "AI replied with a different model. Check the configured model ID." }
         return when (config.format) {
             AiApiFormat.ANTHROPIC -> {
-                require(value.optString("stop_reason") == "end_turn") { "AI reply was incomplete. Increase the response token limit in AI settings." }
+                when (value.optString("stop_reason")) {
+                    "end_turn" -> Unit
+                    "refusal" -> throw IllegalArgumentException("The model declined to read this label.")
+                    "max_tokens" -> throw IllegalArgumentException("AI reply was cut off. Increase the response token limit in AI settings.")
+                    else -> throw IllegalArgumentException("AI reply was incomplete. Check the model and response token limit.")
+                }
                 val blocks = value.getJSONArray("content")
                 (0 until blocks.length()).map { blocks.getJSONObject(it) }.filter { it.optString("type") == "text" }.joinToString("") { it.getString("text") }
             }
             AiApiFormat.OPENAI_CHAT -> {
                 val choice = value.getJSONArray("choices").getJSONObject(0)
-                require(choice.optString("finish_reason") == "stop") { "AI reply was refused or incomplete. Check the model and response token limit." }
+                when (choice.optString("finish_reason")) {
+                    "stop" -> Unit
+                    "content_filter" -> throw IllegalArgumentException("The model declined to read this label.")
+                    "length" -> throw IllegalArgumentException("AI reply was cut off. Increase the response token limit in AI settings.")
+                    else -> throw IllegalArgumentException("AI reply was incomplete. Check the model and response token limit.")
+                }
                 val message = choice.getJSONObject("message")
                 require(message.isNull("refusal")) { "The model declined to read this label." }
                 message.getString("content")

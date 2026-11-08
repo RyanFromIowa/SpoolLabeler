@@ -1,6 +1,6 @@
 # Label photo → big label
 
-Active direction, revised November 7, 2026 after testing 0.7.0 on the phone. Color-recovery research remains [archived](color-recovery-archive.md).
+Active direction, revised November 7, 2026 after testing 0.7.0 on the phone. Color-recovery research remains [archived](../research/color-recovery/README.md).
 
 ## Normal workflow
 
@@ -18,7 +18,7 @@ Active direction, revised November 7, 2026 after testing 0.7.0 on the phone. Col
 - Ask for specific recognizable objects, not vague categories: purple grapes / eggplant skin rather than flowers / fairytale props; yellow → lemons; red → blood; olive green → army men.
 - A small transparent downstream association list supplies concrete examples when common printed colors receive generic suggestions. It never changes the extracted color name or estimates a physical color. Unknown shades with insufficient concrete examples remain editable rather than being assigned invented certainty.
 - Uses are visual associations, not claims about food contact, engineering suitability or product properties.
-- Legacy demo labels retain their demo QR/layout. The inactive SpoolLabelQr encoder is retained for future research; the new renderer does not use it.
+- The old demo labels, QR encoders and the station/measurement/alpha tools were removed from the app; they remain in git history at commit `b2f0b8e`.
 
 ## AI settings
 
@@ -29,13 +29,13 @@ The AI settings screen remembers independent Local / Claude / OpenAI / Custom co
 - Wire formats: Claude Messages (base64 image / x-api-key), OpenAI Chat Completions (image_url / Bearer), OpenAI Responses (input_image / Bearer; store=false). Base URLs or complete matching endpoints are accepted. Changing format adjusts a recognized endpoint suffix.
 - Keys are AES-GCM encrypted with an Android Keystore key, excluded from backup, bound to service + host + port, and never displayed again. Blank replacement preserves a saved key; Forget saved key removes it. Changing hosts does not forward the old key. API keys require HTTPS, including local/custom servers.
 - Test connection sends only a short text request, not a photograph. It uses the displayed settings/key without saving them and may incur a provider charge. It checks text connectivity, not image capability. Save and return to camera activates the service; Cancel leaves the saved active service unchanged.
-- Extraction sends one resized JPEG plus instructions, no client system prompt/history. Temperature is not forced, for compatibility with models that reject it. Response token limits are adjustable for models that need reasoning budget. Strict schema, completion, model/dated-alias and refusal checks remain.
+- Extraction sends one resized JPEG plus instructions, no client system prompt/history. Temperature is not forced, for compatibility with models that reject it. Response token limits are adjustable for models that need reasoning budget; the Claude and OpenAI presets default to 16000 because current cloud models reason before answering and those tokens count against the limit (Local stays at 2048). Strict schema, completion, model/dated-alias and refusal checks remain; a refusal and a cut-off reply give different messages.
 
 ## Privacy and failure behavior
 
 Taking or choosing a picture is the send action. The camera screen names the destination; opening the camera/settings alone sends nothing. Cloud services may retain requests and incur charges under their terms. No provider account has been connected or billed by implementation tests.
 
-Images are orientation-decoded, resized to longest side 1600 and recompressed without copying embedded metadata. Visible personal information is still visible: crop it out before import. There is no crop editor. Ordinary photos are temporary app-private cache; drafts are session-only, not an inventory. Replacement, next picture, next startup and best-effort session cleanup remove temporary photos. Durable alpha-photo originals are untouched.
+Images are orientation-decoded, resized to longest side 1600 and recompressed without copying embedded metadata. Visible personal information is still visible: crop it out before import. There is no crop editor. Ordinary photos are temporary app-private cache; drafts are session-only, not an inventory. Replacement, next picture, next startup and best-effort session cleanup remove temporary photos.
 
 The platform permits cleartext for configurable local servers; the AI transport restricts HTTP to numeric private-LAN/loopback addresses or localhost, rejects public HTTP and embedded URL credentials, and refuses redirects. HTTPS uses normal certificate verification. Do not use untrusted Wi-Fi. Keys cannot be sent over HTTP. Requests/responses are size-bounded and connect/read timeouts apply. Responses API store=false does not override a provider's other retention policies.
 

@@ -49,10 +49,16 @@ data class AiConfiguration(
     }
 
     companion object {
+        /**
+         * Current cloud models reason before answering, and those tokens count against the response limit, so the
+         * cloud presets leave far more room than the local Gemma needs. Kept under the non-streaming sweet spot.
+         */
+        const val CLOUD_MAX_TOKENS = 16000
+
         fun defaults(service: AiService): AiConfiguration = when (service) {
             AiService.LOCAL -> AiConfiguration()
-            AiService.CLAUDE -> AiConfiguration(service, "https://api.anthropic.com/v1/messages", "", AiApiFormat.ANTHROPIC, "2026-10-21")
-            AiService.OPENAI -> AiConfiguration(service, "https://api.openai.com/v1/responses", "", AiApiFormat.OPENAI_RESPONSES)
+            AiService.CLAUDE -> AiConfiguration(service, "https://api.anthropic.com/v1/messages", "", AiApiFormat.ANTHROPIC, "2026-10-21", CLOUD_MAX_TOKENS)
+            AiService.OPENAI -> AiConfiguration(service, "https://api.openai.com/v1/responses", "", AiApiFormat.OPENAI_RESPONSES, maxTokens = CLOUD_MAX_TOKENS)
             AiService.CUSTOM -> AiConfiguration(service, "", "", AiApiFormat.OPENAI_CHAT)
             AiService.OFF -> AiConfiguration(service)
         }
