@@ -30,6 +30,7 @@ Tooling installations, Python environments and generated Android build directori
 - [Gemma: images plus card values](gemma-card-images-2026-11-07.md)
 - [Gemma: both JPEG and RAW-derived views](gemma-paired-images-2026-11-07.md)
 - [Second-opinion review, November 8](second-opinion-review-2026-11-08.md): the card has no purple patches, results judged by name, lighting and flash notes, and first steps if this is ever resumed. **Read this first.**
+- [Gray-only re-score, November 9](gray-only-rescore-2026-11-09.md): the saved readings re-scored by name with gray-patch-only correction. Gray-only keeps purple purple where the full-card fits turn it blue; the card's blue-side patches disagree with plastic; the spool photos have glare on the card's gray row. Its script, `tools/rescore_gray_only.py`, runs from the current folder layout. It was written after the private snapshot above, so it is not in that archive.
 - Earlier family/naming experiments, raw/shading audits and collection guides are in this folder and in the snapshot.
 
 ## Preserved conclusion
